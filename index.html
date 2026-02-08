@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For My Favorite 💖</title>
+
+<style>
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body { margin:0; height:100vh; font-family:Arial,sans-serif; background:linear-gradient(135deg,#ff9a9e,#fad0c4); display:flex; justify-content:center; align-items:center; text-align:center; overflow:hidden;}
+.card { background:white; padding:28px 22px; border-radius:22px; width:92%; max-width:380px; box-shadow:0 15px 35px rgba(0,0,0,0.25); animation:fadeIn .6s ease; position:relative;}
+.hidden { display:none; }
+h1 { color:#ff4d6d; }
+p { color:#444; font-size:15px; line-height:1.7; }
+input { width:85%; padding:14px; font-size:16px; border-radius:14px; border:1px solid #ddd; margin-top:14px; }
+button { padding:14px 22px; margin-top:18px; font-size:16px; border-radius:30px; border:none; cursor:pointer; }
+.yes { background:#ff4d6d; color:white; animation:heartbeat 1.4s infinite; }
+.no { background:#ccc; position:absolute; }
+img { width:180px; margin-top:18px; }
+.loader { color:#ff4d6d; animation:pulse 1.2s infinite; }
+.heart { position:absolute; bottom:-20px; font-size:18px; color:rgba(255,77,109,.7); animation:floatUp 6s linear infinite; pointer-events:none; }
+.love-paragraph { opacity:0; transition:opacity 1s ease; margin-bottom:14px; }
+.love-paragraph.show { opacity:1; }
+
+@keyframes fadeIn { from{opacity:0; transform:scale(.95);} to{opacity:1; transform:scale(1);} }
+@keyframes pulse { 0%{opacity:.3}50%{opacity:1}100%{opacity:.3} }
+@keyframes heartbeat { 0%{transform:scale(1);} 30%{transform:scale(1.08);} 60%{transform:scale(1);} }
+@keyframes floatUp { 0%{transform:translateY(0) scale(1); opacity:0;} 10%{opacity:1;} 100%{transform:translateY(-120vh) scale(1.6); opacity:0;} }
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="card" id="loginCard">
+  <h1>Hey FAVOUR🤭 💕</h1>
+  <p>Before The Surprise, What nickname did you give me? 👀</p>
+  <input id="nicknameInput" placeholder="Type it here…" />
+  <button class="yes" onclick="checkNickname()">Enter</button>
+  <p id="error" style="color:red;"></p>
+</div>
+
+<!-- LOADING -->
+<div class="card hidden" id="loadingCard">
+  <h1 id="welcomeText">Hold on 😌</h1>
+  <p class="loader">Preparing something special… 💗</p>
+</div>
+
+<!-- QUESTION -->
+<div class="card hidden" id="questionCard">
+  <h1 id="questionText">Will you be my Valentine, FAVV🤭? 💘</h1>
+  <button class="yes" onclick="sayYes()">YES 💖🥳</button>
+  <button class="no" id="noBtn">NO 😏😏😏😏</button>
+</div>
+
+<!-- SUCCESS -->
+<div class="card hidden" id="successCard">
+  <h1>YAYYYY 🥰💃</h1>
+  <p style="color:#ff4d6d; font-weight:500;">
+    I don’t need a special day to choose you…  
+    but I’m really glad today exists 💞
+  </p>
+
+  <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" />
+
+  <button class="yes" onclick="showLove()">I GOT A SURPRISE LOVE MESSAGE FOR YOU, CLICK HERE TO SEE IT 💌</button>
+
+  <div id="loveMessage" class="hidden" style="text-align:left; margin-top:16px;">
+    <p class="love-paragraph">“Can I ask you something?” he said softly.<br>“Yes,” she replied, curious.</p>
+    <p class="love-paragraph">“Can I be your safe place?” he asked, his eyes gentle.<br>“What does that mean?” she asked.</p>
+    <p class="love-paragraph">“It means whenever your heart feels heavy, you can come to me.
+    When the world exhausts you, you can run to me.”</p>
+    <p class="love-paragraph">“But why do you want to be my safe place?” she asked softly.</p>
+    <p class="love-paragraph">“Because I never want FAVV🤭 to feel alone.
+    I want you to share everything with me without fear, without hesitation.”</p>
+  </div>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="https://files.catbox.moe/1n2c4k.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const nicknames = ["chuchu","chu chu","favorite","my favorite"];
+const music = document.getElementById("bgMusic");
+
+function checkNickname(){
+  const input = nicknameInput.value.trim().toLowerCase();
+  error.innerText = "";
+
+  if(nicknames.includes(input)){
+    loginCard.classList.add("hidden");
+    loadingCard.classList.remove("hidden");
+    welcomeText.innerText = `Welcome, FAVV🤭 💕`; // Always show FAVV🤭
+    setTimeout(()=>{
+      loadingCard.classList.add("hidden");
+      questionCard.classList.remove("hidden");
+    },2200);
+  } else {
+    error.innerText = "Hmm… that doesn’t sound like what you call me 😌";
+  }
+}
+
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+function moveNo(){
+  const card = questionCard.getBoundingClientRect();
+  noBtn.style.left = Math.random()*(card.width-100)+"px";
+  noBtn.style.top = Math.random()*(card.height-80)+"px";
+}
+
+function sayYes(){
+  questionCard.classList.add("hidden");
+  successCard.classList.remove("hidden");
+  music.play();
+}
+
+function showLove(){
+  loveMessage.classList.remove("hidden");
+  const p = document.querySelectorAll(".love-paragraph");
+  p.forEach((el,i)=>setTimeout(()=>el.classList.add("show"),i*1200));
+}
+
+// Floating hearts
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerText="💖";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},700);
+</script>
+
+</body>
+</html>
